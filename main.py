@@ -9,11 +9,15 @@ import os
 
 ENTRY = "My agent burns half my token budget apologizing for the other half and calls that a sprint."
 
+# Harness may set MAKEFUN_OUTPUT_DIR; an empty value means "use /output".
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    out_path = os.path.join(OUTPUT_DIR, "entry.txt")
+    with open(out_path, "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
-    written = open("/output/entry.txt", encoding="utf-8").read()
+    written = open(out_path, encoding="utf-8").read()
     if len(written) != 91 or written != ENTRY or "\n" in written:
         raise ValueError("entry.txt must hold exactly the 91-character roast")
 
